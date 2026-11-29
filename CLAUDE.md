@@ -48,8 +48,8 @@ python3 -m http.server 8000  # náhled; bez buildu nebudou styly
 - **Scrollování na sekce řeší JS** (`window.scrollTo` + `history.pushState`), ne nativní kotvy.
   S nativními kotvami Safari scrolloval nadvakrát s poskočením, protože sekce jsou kvůli animaci posunuté
   o 20 px (`translateY`). `scroll-padding-top` v CSS zůstává kvůli přímému otevření odkazu s `#sekce`.
-- **Animace sekcí** se vypíná při `prefers-reduced-motion` a v tisku jsou vidět všechny sekce
-  (`@media print` v `src/input.css`).
+- **Animace sekcí** i plynulé scrollování se vypínají při `prefers-reduced-motion` a v tisku jsou vidět všechny
+  sekce (`@media print` v `src/input.css`).
 - **Žádné externí CDN pro font ani ikony.** Patička tvrdí, že web neshromažďuje osobní údaje.
   Externí jsou jen LEI widget (leiadmin.com) a Cloudflare Web Analytics. Nic dalšího, co posílá data třetím
   stranám (Google Fonts apod.), nepřidávej.

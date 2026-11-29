@@ -19,13 +19,17 @@ mobileMenu.querySelectorAll("a").forEach((link) => {
     link.addEventListener("click", () => setMobileMenuOpen(false));
 });
 
+// Smooth scrolling only when the user does not prefer reduced motion
+const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+const scrollBehavior = () => (reducedMotion.matches ? "auto" : "smooth");
+
 // Scroll to Top Button
 const scrollTopButton = document.getElementById("scroll-top");
 
 scrollTopButton.addEventListener("click", () => {
     window.scrollTo({
         top: 0,
-        behavior: "smooth",
+        behavior: scrollBehavior(),
     });
 });
 
@@ -43,7 +47,7 @@ document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
         e.preventDefault();
         window.scrollTo({
             top: target.offsetTop - NAV_OFFSET,
-            behavior: "smooth",
+            behavior: scrollBehavior(),
         });
 
         // Keep the section in the URL (shareable link, back button)
@@ -94,7 +98,7 @@ window.addEventListener("scroll", onScroll, { passive: true });
 onScroll();
 
 // Add animation on scroll (fade in elements), skipped when the user prefers reduced motion
-if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+if (!reducedMotion.matches) {
     const observer = new IntersectionObserver(
         (entries) => {
             entries.forEach((entry) => {
