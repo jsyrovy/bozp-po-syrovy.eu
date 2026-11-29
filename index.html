@@ -8,83 +8,11 @@
     <title>Služby BOZP a PO s.r.o. - Bezpečnost práce a požární ochrana</title>
     <link rel="icon" type="image/png" href="/img/profile.png"/>
 
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Styly: generuje Tailwind CSS ze src/input.css (npm run build) -->
+    <link rel="stylesheet" href="/css/style.css">
 
     <!-- Open Sans (variabilní font hostovaný na webu, licence fonts/OFL.txt) -->
     <link rel="preload" href="/fonts/open-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-
-    <style>
-        @font-face {
-            font-family: 'Open Sans';
-            font-style: normal;
-            font-display: swap;
-            font-weight: 300 800;
-            src: url(/fonts/open-sans-latin-ext-wght-normal.woff2) format('woff2');
-            unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329,
-                U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
-        }
-
-        @font-face {
-            font-family: 'Open Sans';
-            font-style: normal;
-            font-display: swap;
-            font-weight: 300 800;
-            src: url(/fonts/open-sans-latin-wght-normal.woff2) format('woff2');
-            unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
-                U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-        }
-
-        body {
-            font-family: 'Open Sans', sans-serif;
-        }
-
-        html {
-            scroll-behavior: smooth;
-            scroll-padding-top: 80px; /* fixní navigace */
-        }
-
-        /* SVG ikony ze spritu na začátku <body>, velikost podle font-size (jako dřívější ikonový font) */
-        .icon {
-            display: inline-block;
-            flex-shrink: 0;
-            height: 1em;
-            overflow: visible;
-            vertical-align: -0.125em;
-            fill: currentColor;
-        }
-
-        .hero-gradient {
-            background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%);
-        }
-
-        .section-gradient {
-            background: linear-gradient(to bottom, #f8fafc 0%, #ffffff 100%);
-        }
-
-        /* Při tisku zobraz i sekce, které ještě neproběhly animací */
-        @media print {
-            section {
-                opacity: 1 !important;
-                transform: none !important;
-            }
-        }
-    </style>
-
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        'primary': '#1e3a8a',      // tmavě modrá
-                        'secondary': '#3b82f6',    // světle modrá
-                        'accent': '#f59e0b',       // oranžová
-                        'dark': '#1f2937',         // tmavě šedá
-                    }
-                }
-            }
-        }
-    </script>
 </head>
 <body class="bg-white text-gray-800">
 <!-- Ikony: Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com
