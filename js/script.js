@@ -33,7 +33,7 @@ scrollTopButton.addEventListener("click", () => {
     });
 });
 
-// Height of the fixed navbar, keep in sync with scroll-padding-top in src/input.css
+// Space for the fixed navbar (its height plus a gap), keep in sync with scroll-padding-top in src/input.css
 const NAV_OFFSET = 80;
 
 // Smooth scroll for anchor links. Native anchors would scroll to the section's animated (shifted) position
