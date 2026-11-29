@@ -67,7 +67,7 @@ python3 -m http.server 8000  # náhled; bez buildu nebudou styly
   <span aria-hidden="true" class="inline-block text-accent text-xl leading-none mr-3"><svg class="icon" viewBox="0 0 512 512"><use href="#i-circle-check"/></svg></span>
   ```
 - `.icon` má výšku `1em` a `vertical-align: -0.125em` (chová se jako dřívější ikonový font).
-  Obal `inline-block` drží výšku řádku podle třídy velikosti textu.
+  Obal `inline-block` nese velikost (`text-*`) a barvu ikony.
 - Pro novou ikonu vezmi SVG z balíčku `@fortawesome/fontawesome-free` (`svgs/solid|regular`) a přidej `<symbol>`
   do spritu. Některé ikony (`file-pdf`) kreslí mimo viewBox, proto `symbol { overflow: visible }`.
 - Ikona vedle textu: řádek je `flex items-baseline`, ikona sedí na účaří prvního řádku textu bez ohledu na jeho

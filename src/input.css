@@ -67,7 +67,7 @@
 
 /* Animace sekcí při scrollování: JS přidá <html> třídu js a sekci po zobrazení třídu is-visible.
    Jen na obrazovce a bez omezení pohybu, tisk a prefers-reduced-motion vidí všechny sekce hned.
-   Mimo @layer, aby Tailwind pravidla nevyhodil (třídy jsou jen v JS jako řetězce). */
+   Mimo @layer: jde o vlastní pravidla, ne o utility, a Tailwind je tak vždy zachová beze změny pořadí. */
 @media screen and (prefers-reduced-motion: no-preference) {
     .js section:not(#hero) {
         transition:
