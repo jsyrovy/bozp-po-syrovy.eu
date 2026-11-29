@@ -7,6 +7,7 @@ function setMobileMenuOpen(open) {
     mobileMenu.classList.toggle("hidden", !open);
     mobileMenuIcon.classList.toggle("fa-bars", !open);
     mobileMenuIcon.classList.toggle("fa-times", open);
+    mobileMenuButton.setAttribute("aria-expanded", String(open));
 }
 
 mobileMenuButton.addEventListener("click", () => {
