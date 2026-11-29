@@ -47,6 +47,11 @@
         fill: currentColor;
     }
 
+    /* Některé ikony (file-pdf) kreslí mimo svůj viewBox, symbol by je jinak ořízl */
+    symbol {
+        overflow: visible;
+    }
+
     .hero-gradient {
         background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%);
     }
