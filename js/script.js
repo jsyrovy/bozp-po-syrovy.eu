@@ -41,6 +41,12 @@ function highlightActiveSection() {
         }
     });
 
+    // Poslední sekce nedojede k hornímu okraji, na konci stránky ji zvýrazni napevno
+    const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
+    if (atBottom) {
+        currentSection = sections[sections.length - 1].id;
+    }
+
     navLinks.forEach((link) => {
         const active = link.getAttribute("href") === `#${currentSection}`;
         link.classList.toggle("text-primary", active);
