@@ -1,0 +1,52 @@
+# Sestaví CSS (Tailwind) a nasadí web na GitHub Pages.
+# V Settings → Pages musí být Source nastavený na „GitHub Actions“.
+name: Nasazení na GitHub Pages
+
+on:
+    push:
+        branches: [master]
+    workflow_dispatch:
+
+permissions:
+    contents: read
+    pages: write
+    id-token: write
+
+# Běží vždy jen jedno nasazení, rozběhnuté se nepřerušuje.
+concurrency:
+    group: pages
+    cancel-in-progress: false
+
+jobs:
+    build:
+        runs-on: ubuntu-latest
+        steps:
+            - uses: actions/checkout@v7
+
+            - uses: actions/setup-node@v7
+              with:
+                  node-version: lts/*
+                  cache: npm
+
+            - name: Instalace závislostí
+              run: npm ci --ignore-scripts
+
+            - name: Sestavení CSS
+              run: npm run build
+
+            - name: Příprava souborů webu
+              run: |
+                  mkdir _site
+                  cp -r index.html CNAME robots.txt sitemap.xml css js img files fonts _site/
+
+            - uses: actions/upload-pages-artifact@v5
+
+    deploy:
+        needs: build
+        runs-on: ubuntu-latest
+        environment:
+            name: github-pages
+            url: ${{ steps.deployment.outputs.page_url }}
+        steps:
+            - id: deployment
+              uses: actions/deploy-pages@v5

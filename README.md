@@ -2,11 +2,18 @@
 
 Statický web na GitHub Pages (doména v `CNAME`).
 
+## Nasazení
+
+Push na `master` spustí GitHub Actions (`.github/workflows/pages.yml`): sestaví CSS a nasadí web na GitHub Pages.
+V Settings → Pages musí být Source nastavený na „GitHub Actions“.
+
+Na web se nahrají jen soubory vyjmenované ve workflow (krok „Příprava souborů webu“).
+**Nový soubor nebo složku v kořeni repa je potřeba do workflow doplnit.**
+
 ## Styly (Tailwind CSS)
 
-Styly se negenerují v prohlížeči, ale předem do `css/style.css`, který je commitnutý v repu.
-**Po každé změně tříd v `index.html` nebo `js/` nebo úpravě `src/input.css` je potřeba CSS znovu sestavit**,
-jinak nové třídy na webu nebudou fungovat.
+Styly se generují do `css/style.css`, který není v repu: při nasazení ho sestaví workflow, lokálně ho
+sestavíš sám.
 
 ```sh
 npm install      # jednorázově
@@ -26,5 +33,6 @@ npm run watch    # průběžné sestavování při úpravách
 ## Lokální náhled
 
 ```sh
+npm run build    # nebo npm run watch v druhém terminálu
 python3 -m http.server 8000
 ```

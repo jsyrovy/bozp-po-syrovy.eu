@@ -1,1 +1,4 @@
 node_modules/
+# generuje se při nasazení (npm run build), viz README
+css/style.css
+_site/
