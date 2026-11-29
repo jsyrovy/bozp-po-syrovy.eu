@@ -99,25 +99,27 @@ onScroll();
 
 // Fade in sections on scroll. The animation itself is in src/input.css (screen only, skipped when the user prefers
 // reduced motion), JS only marks the page as scripted and the sections that have been reached.
-document.documentElement.classList.add("js");
+// Without IntersectionObserver (Safari 12.0 and older) the sections would stay hidden, so the page is not marked
+if ("IntersectionObserver" in window) {
+    const observer = new IntersectionObserver(
+        (entries) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add("is-visible");
+                    observer.unobserve(entry.target);
+                }
+            });
+        },
+        {
+            threshold: 0.1,
+            rootMargin: "0px 0px -50px 0px",
+        },
+    );
 
-const observer = new IntersectionObserver(
-    (entries) => {
-        entries.forEach((entry) => {
-            if (entry.isIntersecting) {
-                entry.target.classList.add("is-visible");
-                observer.unobserve(entry.target);
-            }
-        });
-    },
-    {
-        threshold: 0.1,
-        rootMargin: "0px 0px -50px 0px",
-    },
-);
-
-// Observe all sections except hero, which is visible immediately
-document.querySelectorAll("section:not(#hero)").forEach((section) => observer.observe(section));
+    // Observe all sections except hero, which is visible immediately
+    document.querySelectorAll("section:not(#hero)").forEach((section) => observer.observe(section));
+    document.documentElement.classList.add("js");
+}
 
 // Current year in footer
 document.getElementById("year").textContent = new Date().getFullYear();
