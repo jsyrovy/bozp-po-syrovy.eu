@@ -1,12 +1,12 @@
 // Mobile Menu Toggle
 const mobileMenuButton = document.getElementById("mobile-menu-button");
 const mobileMenu = document.getElementById("mobile-menu");
-const mobileMenuIcon = mobileMenuButton.querySelector("i");
+const [mobileMenuIconOpen, mobileMenuIconClose] = mobileMenuButton.querySelectorAll("span");
 
 function setMobileMenuOpen(open) {
     mobileMenu.classList.toggle("hidden", !open);
-    mobileMenuIcon.classList.toggle("fa-bars", !open);
-    mobileMenuIcon.classList.toggle("fa-times", open);
+    mobileMenuIconOpen.classList.toggle("hidden", open);
+    mobileMenuIconClose.classList.toggle("hidden", !open);
     mobileMenuButton.setAttribute("aria-expanded", String(open));
 }
 
