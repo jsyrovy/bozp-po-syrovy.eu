@@ -29,6 +29,9 @@ scrollTopButton.addEventListener("click", () => {
     });
 });
 
+// Height of the fixed navbar, keep in sync with scroll-padding-top in src/input.css
+const NAV_OFFSET = 80;
+
 // Smooth scroll for anchor links. Native anchors would scroll to the section's animated (shifted) position
 // and Safari then corrects the scroll a second time, so the target is computed from the layout position.
 document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
@@ -39,7 +42,7 @@ document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
 
         e.preventDefault();
         window.scrollTo({
-            top: target.offsetTop - 80, // Account for fixed navbar
+            top: target.offsetTop - NAV_OFFSET,
             behavior: "smooth",
         });
 
@@ -58,7 +61,8 @@ function highlightActiveSection() {
     let currentSection = "";
 
     sections.forEach((section) => {
-        if (window.scrollY >= section.offsetTop - 100) {
+        // A section becomes active 20 px before it reaches the navbar
+        if (window.scrollY >= section.offsetTop - NAV_OFFSET - 20) {
             currentSection = section.id;
         }
     });
