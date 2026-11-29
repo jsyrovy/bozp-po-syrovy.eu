@@ -40,7 +40,6 @@
     /* SVG ikony ze spritu na začátku <body>, velikost podle font-size (jako dřívější ikonový font) */
     .icon {
         display: inline-block;
-        flex-shrink: 0;
         height: 1em;
         overflow: visible;
         vertical-align: -0.125em;
@@ -53,7 +52,7 @@
     }
 
     .hero-gradient {
-        background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%);
+        background: linear-gradient(135deg, theme('colors.primary') 0%, theme('colors.secondary') 100%);
     }
 
     .section-gradient {
