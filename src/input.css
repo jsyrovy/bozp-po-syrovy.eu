@@ -65,10 +65,18 @@
     }
 }
 
-/* Při tisku zobraz i sekce, které ještě neproběhly animací */
-@media print {
-    section {
-        opacity: 1 !important;
-        transform: none !important;
+/* Animace sekcí při scrollování: JS přidá <html> třídu js a sekci po zobrazení třídu is-visible.
+   Jen na obrazovce a bez omezení pohybu, tisk a prefers-reduced-motion vidí všechny sekce hned.
+   Mimo @layer, aby Tailwind pravidla nevyhodil (třídy jsou jen v JS jako řetězce). */
+@media screen and (prefers-reduced-motion: no-preference) {
+    .js section:not(#hero) {
+        transition:
+            opacity 0.6s ease-out,
+            transform 0.6s ease-out;
+    }
+
+    .js section:not(#hero):not(.is-visible) {
+        opacity: 0;
+        transform: translateY(20px);
     }
 }
