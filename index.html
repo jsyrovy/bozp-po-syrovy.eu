@@ -36,6 +36,14 @@
         .section-gradient {
             background: linear-gradient(to bottom, #f8fafc 0%, #ffffff 100%);
         }
+
+        /* Při tisku zobraz i sekce, které ještě neproběhly animací */
+        @media print {
+            section {
+                opacity: 1 !important;
+                transform: none !important;
+            }
+        }
     </style>
 
     <script>
