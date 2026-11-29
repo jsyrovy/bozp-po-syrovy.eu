@@ -1,45 +1,25 @@
 // Mobile Menu Toggle
 const mobileMenuButton = document.getElementById("mobile-menu-button");
 const mobileMenu = document.getElementById("mobile-menu");
+const mobileMenuIcon = mobileMenuButton.querySelector("i");
+
+function setMobileMenuOpen(open) {
+    mobileMenu.classList.toggle("hidden", !open);
+    mobileMenuIcon.classList.toggle("fa-bars", !open);
+    mobileMenuIcon.classList.toggle("fa-times", open);
+}
 
 mobileMenuButton.addEventListener("click", () => {
-    mobileMenu.classList.toggle("hidden");
-
-    // Toggle icon
-    const icon = mobileMenuButton.querySelector("i");
-    if (mobileMenu.classList.contains("hidden")) {
-        icon.classList.remove("fa-times");
-        icon.classList.add("fa-bars");
-    } else {
-        icon.classList.remove("fa-bars");
-        icon.classList.add("fa-times");
-    }
+    setMobileMenuOpen(mobileMenu.classList.contains("hidden"));
 });
 
 // Close mobile menu when clicking on a link
-const mobileMenuLinks = mobileMenu.querySelectorAll("a");
-mobileMenuLinks.forEach((link) => {
-    link.addEventListener("click", () => {
-        mobileMenu.classList.add("hidden");
-        const icon = mobileMenuButton.querySelector("i");
-        icon.classList.remove("fa-times");
-        icon.classList.add("fa-bars");
-    });
+mobileMenu.querySelectorAll("a").forEach((link) => {
+    link.addEventListener("click", () => setMobileMenuOpen(false));
 });
 
 // Scroll to Top Button
 const scrollTopButton = document.getElementById("scroll-top");
-
-window.addEventListener("scroll", () => {
-    if (window.pageYOffset > 300) {
-        scrollTopButton.classList.remove("hidden");
-    } else {
-        scrollTopButton.classList.add("hidden");
-    }
-
-    // Highlight active section in navigation
-    highlightActiveSection();
-});
 
 scrollTopButton.addEventListener("click", () => {
     window.scrollTo({
@@ -49,42 +29,37 @@ scrollTopButton.addEventListener("click", () => {
 });
 
 // Highlight active section in navigation
-function highlightActiveSection() {
-    const sections = document.querySelectorAll("section[id]");
-    const navLinks = document.querySelectorAll(".nav-link");
+const sections = document.querySelectorAll("section[id]");
+const navLinks = document.querySelectorAll(".nav-link");
 
+function highlightActiveSection() {
     let currentSection = "";
 
     sections.forEach((section) => {
-        const sectionTop = section.offsetTop;
-
-        if (window.pageYOffset >= sectionTop - 100) {
-            currentSection = section.getAttribute("id");
+        if (window.scrollY >= section.offsetTop - 100) {
+            currentSection = section.id;
         }
     });
 
     navLinks.forEach((link) => {
-        link.classList.remove("text-primary", "font-bold");
-        link.classList.add("text-gray-700");
-
-        if (link.getAttribute("href") === `#${currentSection}`) {
-            link.classList.remove("text-gray-700");
-            link.classList.add("text-primary", "font-bold");
-        }
+        const active = link.getAttribute("href") === `#${currentSection}`;
+        link.classList.toggle("text-primary", active);
+        link.classList.toggle("font-bold", active);
+        link.classList.toggle("text-gray-700", !active);
     });
 }
 
 // Navbar shadow on scroll
 const navbar = document.getElementById("navbar");
 
-window.addEventListener("scroll", () => {
-    if (window.pageYOffset > 50) {
-        navbar.classList.add("shadow-lg");
-    } else {
-        navbar.classList.remove("shadow-lg");
-        navbar.classList.add("shadow-md");
-    }
-});
+function onScroll() {
+    scrollTopButton.classList.toggle("hidden", window.scrollY <= 300);
+    navbar.classList.toggle("shadow-lg", window.scrollY > 50);
+    highlightActiveSection();
+}
+
+window.addEventListener("scroll", onScroll, { passive: true });
+onScroll();
 
 // Add animation on scroll (fade in elements)
 const observerOptions = {
