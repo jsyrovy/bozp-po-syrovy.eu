@@ -9,7 +9,7 @@ Bez frameworku a bez build kroku pro HTML/JS, sestavuje se jen CSS (Tailwind).
 |---|---|
 | `index.html` | celý web: hlavička (meta, Open Graph, JSON-LD), SVG sprite s ikonami, sekce, patička |
 | `js/script.js` | mobilní menu, scrollování na sekce, zvýraznění aktivní sekce, animace sekcí, rok v patičce |
-| `src/input.css` | vlastní styly (@font-face, ikony, gradienty, tisk) + direktivy Tailwindu |
+| `src/input.css` | vlastní styly (@font-face, ikony, gradienty, animace sekcí) + direktivy Tailwindu |
 | `tailwind.config.js` | barvy webu: `primary`, `secondary`, `accent`, `dark` |
 | `css/style.css` | **generovaný** výstup Tailwindu, není v gitu |
 | `fonts/` | Open Sans (variabilní woff2, latin + latin-ext), licence `OFL.txt` |
