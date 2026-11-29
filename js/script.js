@@ -78,10 +78,12 @@ function highlightActiveSection() {
     }
 
     navLinks.forEach((link) => {
-        const active = link.getAttribute("href") === `#${currentSection}`;
-        link.classList.toggle("text-primary", active);
-        link.classList.toggle("font-bold", active);
-        link.classList.toggle("text-gray-700", !active);
+        // Styled by the aria-[current=true]: classes in index.html
+        if (link.getAttribute("href") === `#${currentSection}`) {
+            link.setAttribute("aria-current", "true");
+        } else {
+            link.removeAttribute("aria-current");
+        }
     });
 }
 
