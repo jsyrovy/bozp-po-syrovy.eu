@@ -63,15 +63,15 @@ python3 -m http.server 8000  # náhled; bez buildu nebudou styly
   ve spritu musí zůstat).
 - Použití, obal nese velikost a barvu, `viewBox` musí odpovídat symbolu:
   ```html
-  <span aria-hidden="true" class="inline-block text-accent text-xl mr-3 mt-1"><svg class="icon" viewBox="0 0 512 512"><use href="#i-circle-check"/></svg></span>
+  <span aria-hidden="true" class="inline-block text-accent text-xl leading-none mr-3"><svg class="icon" viewBox="0 0 512 512"><use href="#i-circle-check"/></svg></span>
   ```
 - `.icon` má výšku `1em` a `vertical-align: -0.125em` (chová se jako dřívější ikonový font).
   Obal `inline-block` drží výšku řádku podle třídy velikosti textu.
 - Pro novou ikonu vezmi SVG z balíčku `@fortawesome/fontawesome-free` (`svgs/solid|regular`) a přidej `<symbol>`
   do spritu. Některé ikony (`file-pdf`) kreslí mimo viewBox, proto `symbol { overflow: visible }`.
-- Ikona vedle textu: zarovnání se řídí výškou řádku textu. U textu `text-lg` (seznamy BOZP a PO) sedí
-  `text-xl mt-1`. U `text-base` (seznamy Koordinace staveb, Kontakt) se používá `text-xl leading-6` bez `mt-1`.
-  V Kontaktu mají ikony navíc jednotnou šířku `w-5 text-center`.
+- Ikona vedle textu: řádek je `flex items-baseline`, ikona sedí na účaří prvního řádku textu bez ohledu na jeho
+  velikost. Obal ikony má `text-xl leading-none` (aby nezvětšoval výšku řádku), žádné `mt-*` ani `leading-*`
+  podle velikosti textu. V Kontaktu mají ikony navíc jednotnou šířku `w-5 text-center`.
 
 ## Soubory a obsah
 
