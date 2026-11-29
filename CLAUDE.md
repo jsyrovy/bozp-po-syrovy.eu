@@ -70,8 +70,8 @@ python3 -m http.server 8000  # náhled; bez buildu nebudou styly
 - Pro novou ikonu vezmi SVG z balíčku `@fortawesome/fontawesome-free` (`svgs/solid|regular`) a přidej `<symbol>`
   do spritu. Některé ikony (`file-pdf`) kreslí mimo viewBox, proto `symbol { overflow: visible }`.
 - Ikona vedle textu: zarovnání se řídí výškou řádku textu. U textu `text-lg` (seznamy BOZP a PO) sedí
-  `text-xl mt-1`. U `text-base` (Kontakt) se používá `text-xl leading-6` bez `mt-1` a jednotná šířka
-  `w-5 text-center`.
+  `text-xl mt-1`. U `text-base` (seznamy Koordinace staveb, Kontakt) se používá `text-xl leading-6` bez `mt-1`.
+  V Kontaktu mají ikony navíc jednotnou šířku `w-5 text-center`.
 
 ## Soubory a obsah
 
