@@ -94,3 +94,6 @@ if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
         observer.observe(section);
     });
 }
+
+// Current year in footer
+document.getElementById("year").textContent = new Date().getFullYear();
