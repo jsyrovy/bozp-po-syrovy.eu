@@ -1,12 +1,10 @@
 // Mobile Menu Toggle
 const mobileMenuButton = document.getElementById("mobile-menu-button");
 const mobileMenu = document.getElementById("mobile-menu");
-const [mobileMenuIconOpen, mobileMenuIconClose] = mobileMenuButton.querySelectorAll("span");
 
+// The hamburger/close icon follows aria-expanded (group-aria-expanded: classes in index.html)
 function setMobileMenuOpen(open) {
     mobileMenu.classList.toggle("hidden", !open);
-    mobileMenuIconOpen.classList.toggle("hidden", open);
-    mobileMenuIconClose.classList.toggle("hidden", !open);
     mobileMenuButton.setAttribute("aria-expanded", String(open));
 }
 

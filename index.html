@@ -108,10 +108,11 @@
             </div>
 
             <!-- Mobile Menu Button -->
-            <button id="mobile-menu-button" class="lg:hidden text-gray-700" aria-label="Menu" aria-expanded="false"
+            <!-- Ikona hamburger/křížek se přepíná podle aria-expanded (varianty group-aria-expanded:) -->
+            <button id="mobile-menu-button" class="group lg:hidden text-gray-700" aria-label="Menu" aria-expanded="false"
                     aria-controls="mobile-menu">
-                <span aria-hidden="true" class="inline-block text-2xl"><svg class="icon" viewBox="0 0 448 512"><use href="#i-bars"/></svg></span>
-                <span aria-hidden="true" class="inline-block text-2xl hidden"><svg class="icon" viewBox="0 0 384 512"><use href="#i-xmark"/></svg></span>
+                <span aria-hidden="true" class="inline-block text-2xl group-aria-expanded:hidden"><svg class="icon" viewBox="0 0 448 512"><use href="#i-bars"/></svg></span>
+                <span aria-hidden="true" class="hidden text-2xl group-aria-expanded:inline-block"><svg class="icon" viewBox="0 0 384 512"><use href="#i-xmark"/></svg></span>
             </button>
         </div>
 
