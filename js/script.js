@@ -29,6 +29,27 @@ scrollTopButton.addEventListener("click", () => {
     });
 });
 
+// Smooth scroll for anchor links. Native anchors would scroll to the section's animated (shifted) position
+// and Safari then corrects the scroll a second time, so the target is computed from the layout position.
+document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+    anchor.addEventListener("click", (e) => {
+        const hash = anchor.getAttribute("href");
+        const target = document.querySelector(hash);
+        if (!target) return;
+
+        e.preventDefault();
+        window.scrollTo({
+            top: target.offsetTop - 80, // Account for fixed navbar
+            behavior: "smooth",
+        });
+
+        // Keep the section in the URL (shareable link, back button)
+        if (location.hash !== hash) {
+            history.pushState(null, "", hash);
+        }
+    });
+});
+
 // Highlight active section in navigation
 const sections = document.querySelectorAll("section[id]");
 const navLinks = document.querySelectorAll(".nav-link");
