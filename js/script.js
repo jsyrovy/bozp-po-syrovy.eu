@@ -2,14 +2,14 @@
 const mobileMenuButton = document.getElementById("mobile-menu-button");
 const mobileMenu = document.getElementById("mobile-menu");
 
-// The hamburger/close icon follows aria-expanded (group-aria-expanded: classes in index.html)
+// The hamburger/close icon follows aria-expanded (.site-menu-button in brand/brand.css)
 function setMobileMenuOpen(open) {
-    mobileMenu.classList.toggle("hidden", !open);
+    mobileMenu.hidden = !open;
     mobileMenuButton.setAttribute("aria-expanded", String(open));
 }
 
 mobileMenuButton.addEventListener("click", () => {
-    setMobileMenuOpen(mobileMenu.classList.contains("hidden"));
+    setMobileMenuOpen(mobileMenu.hidden);
 });
 
 // Close mobile menu when clicking on a link
@@ -31,7 +31,7 @@ scrollTopButton.addEventListener("click", () => {
     });
 });
 
-// Space for the fixed navbar (its height plus a gap), keep in sync with scroll-padding-top in src/input.css
+// Space for the sticky header (its height plus a gap), keep in sync with scroll-padding-top in brand/brand.css
 const NAV_OFFSET = 80;
 
 // Smooth scroll for anchor links. Native anchors would scroll to the section's animated (shifted) position
@@ -57,7 +57,7 @@ document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
 
 // Highlight active section in navigation
 const sections = document.querySelectorAll("section[id]");
-const navLinks = document.querySelectorAll(".nav-link");
+const navLinks = document.querySelectorAll(".site-nav__link");
 
 function highlightActiveSection() {
     let currentSection = "";
@@ -76,7 +76,7 @@ function highlightActiveSection() {
     }
 
     navLinks.forEach((link) => {
-        // Styled by the aria-[current=true]: classes in index.html
+        // Styled by aria-current in brand/brand.css
         if (link.getAttribute("href") === `#${currentSection}`) {
             link.setAttribute("aria-current", "true");
         } else {
@@ -90,7 +90,7 @@ const navbar = document.getElementById("navbar");
 
 function onScroll() {
     scrollTopButton.classList.toggle("hidden", window.scrollY <= 300);
-    navbar.classList.toggle("shadow-lg", window.scrollY > 50);
+    navbar.classList.toggle("shadow-md", window.scrollY > 50);
     highlightActiveSection();
 }
 

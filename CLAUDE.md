@@ -9,8 +9,8 @@ Bez frameworku a bez build kroku pro HTML/JS, sestavuje se jen CSS (Tailwind).
 |---|---|
 | `index.html` | celý web: hlavička (meta, Open Graph, JSON-LD), SVG sprite s ikonami, sekce, patička |
 | `js/script.js` | mobilní menu, scrollování na sekce, zvýraznění aktivní sekce, animace sekcí, rok v patičce |
-| `src/input.css` | vlastní styly (@font-face, ikony, gradienty, animace sekcí) + direktivy Tailwindu |
-| `tailwind.config.js` | barvy webu: `primary`, `secondary`, `accent`, `dark` |
+| `brand/brand.css` | **společný vzhled s portálem**: písmo, barvy `brand-*`, kostra `site-…`, tlačítka, karty, pole |
+| `src/input.css` | vstup Tailwindu: import `brand/brand.css`, přechod v hero, animace sekcí |
 | `css/style.css` | **generovaný** výstup Tailwindu, není v gitu |
 | `fonts/` | Open Sans (variabilní woff2, latin + latin-ext), licence `OFL.txt` |
 | `img/`, `files/` | obrázky a dokumenty (osvědčení, výpis z OR, LEI certifikát) |
@@ -31,20 +31,42 @@ Bez frameworku a bez build kroku pro HTML/JS, sestavuje se jen CSS (Tailwind).
 ## Build a lokální náhled
 
 ```sh
-npm install                  # jednorázově (Tailwind CSS v3)
+npm install                  # jednorázově (Tailwind CSS v4)
 npm run build                # css/style.css (minifikovaný)
 npm run watch                # průběžný build při úpravách
 python3 -m http.server 8000  # náhled; bez buildu nebudou styly
 ```
 
-- Tailwind scanuje `index.html` a `js/**/*.js`. Třídy skládané dynamicky (řetězením) negeneruje, piš je celé.
+- Tailwind hledá třídy v `index.html` a `js/` (`@source` v `src/input.css`). Třídy skládané dynamicky (řetězením)
+  negeneruje, piš je celé.
 - Po změně tříd pusť `npm run build`, jinak lokální náhled nové třídy nezobrazí.
   Do gitu se `css/style.css` necommituje.
 
+## Společný vzhled s portálem
+
+Web a portál (`portal.bozp-po-syrovy.eu`, soukromé repo `jsyrovy/portal.bozp-po-syrovy.eu`) mají vypadat jako jeden
+web: stejná lišta hlavičky (logo a název), patička, písmo, velikosti a komponenty. Portál má vlastní menu a odkaz
+„Hlavní web“ místo menu webu.
+
+- Vzhled je v **`brand/brand.css`** (Tailwind v4: `@theme` a třídy v `@layer components`). Portál ho bere jako npm
+  závislost `github:jsyrovy/bozp-po-syrovy.eu#<commit>` a importuje ve svém CSS. Fonty z `fonts/` si bere taky.
+- Hlavička a patička jsou v `index.html` a v portálu (`src/app/components/Header.tsx`, `Footer.tsx`) se stejnými
+  třídami `site-…`. **Patička je v obou repech stejná** (copyright a údaje podle § 435), z hlavičky je společná
+  lišta s logem a názvem. Při změně patičky nebo lišty uprav obě repa. Shodu hlídá E2E test v portálu
+  `e2e/production/brand.spec.ts`, který vykreslí HTML webu se styly portálu a porovná rozvržení.
+- Kontakty jsou jen v sekci Kontakt webu, v patičce ne. Věta o Cloudflare Web Analytics je na konci sekce
+  Kontakt, protože patička musí být stejná jako v portálu a portál osobní údaje zpracovává.
+- Na stránkách používej třídy z `brand.css` (`btn btn-primary`, `card`, `heading-2`, `check-list`…) a utility
+  Tailwindu jen na rozložení. Nové opakované prvky přidávej do `brand.css`, ne jako dlouhé řetězce utilit.
+- Tlačítko „Portál“ je v hlavičce a v mobilním menu webu zakomentované, dokud portál neběží.
+- Po změně v `brand/` je potřeba v portálu posunout commit závislosti (`npm install --save-exact
+  github:jsyrovy/bozp-po-syrovy.eu#<commit>`), jinak portál zůstane na staré verzi.
+
 ## Záměrná rozhodnutí (neměnit bez domluvy)
 
-- **Tailwind zůstává na v3.4.** v4 vyžaduje Safari 16.4+ a starší iPhony by web viděly bez stylů.
-  Mění i chování `hover` na dotykových zařízeních a `space-x/y`. Pro tenhle web by v4 nic nepřinesla.
+- **Tailwind v4** (od 1. 12. 2026, kvůli společnému vzhledu s portálem). Vyžaduje Safari 16.4+, starší iPhony
+  (iOS 16.3 a starší) vidí web bez stylů, to je přijaté vědomě. `hover:` se v4 uplatní jen na zařízeních
+  s myší.
 - **Scrollování na sekce řeší JS** (`window.scrollTo` + `history.pushState`), ne nativní kotvy.
   S nativními kotvami Safari scrolloval nadvakrát s poskočením, protože sekce jsou kvůli animaci posunuté
   o 20 px (`translateY`). `scroll-padding-top` v CSS zůstává kvůli přímému otevření odkazu s `#sekce`.
@@ -56,23 +78,19 @@ python3 -m http.server 8000  # náhled; bez buildu nebudou styly
   stranám (Google Fonts apod.), nepřidávej.
 - **Font:** proměnná Open Sans 300–800. V původní verzi se `font-medium` (500) nenačítal a kreslil se jako 400,
   proto ho menu nemá. Nové váhy se vykreslí skutečně.
-- **Kontrast:** oranžová tlačítka (`bg-accent`) mají tmavý text (`text-dark`). Bílá na `#f59e0b` nesplňuje WCAG.
+- **Kontrast:** oranžová tlačítka (`btn-accent`) mají tmavý text. Bílá na `#f59e0b` nesplňuje WCAG.
 
 ## Ikony
 
-- SVG sprite je na začátku `<body>`: symboly `i-…` z Font Awesome Free 7 (CC BY 4.0, poznámka s licencí
-  ve spritu musí zůstat).
-- Použití, obal nese velikost a barvu, `viewBox` musí odpovídat symbolu:
-  ```html
-  <span aria-hidden="true" class="inline-block text-accent text-xl leading-none mr-3"><svg class="icon" viewBox="0 0 512 512"><use href="#i-circle-check"/></svg></span>
-  ```
-- `.icon` má výšku `1em` a `vertical-align: -0.125em` (chová se jako dřívější ikonový font).
-  Obal `inline-block` nese velikost (`text-*`) a barvu ikony.
-- Pro novou ikonu vezmi SVG z balíčku `@fortawesome/fontawesome-free` (`svgs/solid|regular`) a přidej `<symbol>`
-  do spritu. Některé ikony (`file-pdf`) kreslí mimo viewBox, proto `symbol { overflow: visible }`.
-- Ikona vedle textu: řádek je `flex items-baseline`, ikona sedí na účaří prvního řádku textu bez ohledu na jeho
-  velikost. Obal ikony má `text-xl leading-none` (aby nezvětšoval výšku řádku), žádné `mt-*` ani `leading-*`
-  podle velikosti textu. V Kontaktu mají ikony navíc jednotnou šířku `w-5 text-center`.
+- SVG sprite je na začátku `<body>`: symboly `i-…` z **Lucide** (ISC, poznámka s licencí ve spritu musí zůstat).
+  Portál používá stejné ikony z `lucide-react`.
+- Použití: `<svg class="icon" aria-hidden="true"><use href="#i-circle-check"/></svg>`. Všechny symboly mají
+  `viewBox="0 0 24 24"` a kreslí se tahem; `.icon` (v `brand/brand.css`) má velikost `1em` a barvu `currentColor`,
+  takže velikost a barvu nese rodič nebo třídy `text-*`.
+- Novou ikonu najdi na lucide.dev („Copy SVG“) a přidej do spritu jako `<symbol id="i-název" viewBox="0 0 24 24">`
+  jen s vnitřními prvky (`path`, `circle`…), bez atributů `stroke`/`fill`.
+- Ikona vedle textu v seznamu: `<ul class="check-list">`, v `<li>` nejdřív ikona, pak `<span>` s textem. Řádek je
+  `flex items-baseline` a `brand.css` ikonu posune na střed malých písmen prvního řádku.
 
 ## Soubory a obsah
 

@@ -1,6 +1,7 @@
 # bozp-po-syrovy.eu
 
-Firemní web SLUŽBY BOZP a PO s.r.o.: statický web na GitHub Pages, sestavuje se jen CSS (Tailwind CSS v3).
+Firemní web SLUŽBY BOZP a PO s.r.o.: statický web na GitHub Pages, sestavuje se jen CSS (Tailwind CSS v4).
+Vzhled je společný s portálem `portal.bozp-po-syrovy.eu`, viz `brand/brand.css`.
 
 ```sh
 npm install                  # jednorázově
