@@ -103,6 +103,9 @@ web: stejná lišta hlavičky (logo a název), patička, písmo, velikosti a kom
     (např. u PDF z `files/` otevřeného přímo v prohlížeči).
   - `img/logo.png` (512 px, neprůhledný čtverec) pro Open Graph a JSON-LD. Sociální sítě průhlednost kreslí černě.
 - Při změně loga vygeneruj ICO a PNG znovu, např. vykreslením SVG do `<canvas>` v headless Chromiu.
+- **Portál bere `img/logo.svg`, `favicon.ico` a `apple-touch-icon.png` přímo z tohoto repa** (závislost
+  `bozp-po-syrovy.eu`, plugin `webIcons` ve `vite.config.ts` portálu). Nepřejmenovávat ani nepřesouvat, jinak
+  selže build portálu. Po změně loga stačí v portálu posunout commit závislosti.
 
 ## Soubory a obsah
 
