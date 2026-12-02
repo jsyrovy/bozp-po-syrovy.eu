@@ -16,6 +16,7 @@ Bez frameworku a bez build kroku pro HTML/JS, sestavuje se jen CSS (Tailwind).
 | `img/`, `files/` | obrázky a dokumenty (osvědčení, výpis z OR, LEI certifikát) |
 | `.github/workflows/pages.yml` | build CSS a nasazení na GitHub Pages |
 | `CNAME`, `robots.txt`, `sitemap.xml` | doména a SEO soubory |
+| `favicon.ico`, `apple-touch-icon.png` | favicon (maskot ve firemních barvách), viz Favicon a logo |
 
 ## Git a nasazení
 
@@ -24,7 +25,7 @@ Bez frameworku a bez build kroku pro HTML/JS, sestavuje se jen CSS (Tailwind).
 - Co oprava, to jeden commit. Commit zprávy píšeme česky, **bez diakritiky**, krátce, např.
   `Oprava zalamovani menu na tabletu`.
 - Workflow nahrává na web **jen vyjmenované soubory** (krok „Příprava souborů webu“ v `pages.yml`):
-  `index.html CNAME robots.txt sitemap.xml css js img files fonts`.
+  `index.html favicon.ico apple-touch-icon.png CNAME robots.txt sitemap.xml css js img files fonts`.
   **Nový soubor nebo složku v kořeni repa, která má být na webu, je nutné do workflow doplnit.**
 - V Settings → Pages je jako Source nastavené „GitHub Actions“.
 
@@ -91,6 +92,17 @@ web: stejná lišta hlavičky (logo a název), patička, písmo, velikosti a kom
   jen s vnitřními prvky (`path`, `circle`…), bez atributů `stroke`/`fill`.
 - Ikona vedle textu v seznamu: `<ul class="check-list">`, v `<li>` nejdřív ikona, pak `<span>` s textem. Řádek je
   `flex items-baseline` a `brand.css` ikonu posune na střed malých písmen prvního řádku.
+
+## Favicon a logo
+
+- Zdroj je **`img/logo.svg`** (maskot, viewBox 64 × 64, kruh, barvy z `brand.css`). Slouží jako SVG favicon i jako
+  logo v hlavičce.
+- Z něj jsou vygenerované:
+  - `favicon.ico` (PNG 16, 32 a 48 px, průhledné rohy) a `apple-touch-icon.png` (180 px, plný čtverec bez
+    průhlednosti, rohy zaobluje iOS). **Musí zůstat v kořeni webu**, prohlížeče a iOS je tam hledají i bez odkazu
+    (např. u PDF z `files/` otevřeného přímo v prohlížeči).
+  - `img/logo.png` (512 px, neprůhledný čtverec) pro Open Graph a JSON-LD. Sociální sítě průhlednost kreslí černě.
+- Při změně loga vygeneruj ICO a PNG znovu, např. vykreslením SVG do `<canvas>` v headless Chromiu.
 
 ## Soubory a obsah
 
